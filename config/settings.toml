@@ -1,0 +1,46 @@
+# usd-inr-flow-monitor runtime configuration.
+# Environment variables prefixed USDINR_ override the [runtime] keys (see .env.example).
+# Nothing in this file is secret.
+
+[runtime]
+data_dir = "data"
+log_level = "INFO"
+log_format = "console"       # "json" for machine-readable logs
+http_timeout_s = 30
+http_min_interval_s = 1.0    # politeness throttle between requests to the same host
+http_max_retries = 3
+user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+market_timezone = "Asia/Kolkata"
+
+[sources.nse]
+cd_bhavcopy_url = "https://nsearchives.nseindia.com/archives/cd/bhav/BhavCopy_NSE_CD_0_0_0_{yyyymmdd}_F_0000.csv.zip"
+
+[sources.ccil]
+zcyc_url = "https://www.ccilindia.com/zcyc-parameters"
+tenor_yields_url = "https://www.ccilindia.com/tenorwise-indicative-yields"
+money_market_url = "https://www.ccilindia.com/money-market-rates-and-volumes-most-liquid-tenor-"
+spot_usdinr_url = "https://www.ccilindia.com/spot-rates-inr-usd-"
+terms_note = "CCIL does not authorize commercial use of website data without written permission."
+
+[sources.nsdl]
+latest_url = "https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx"
+archive_url = "https://www.fpi.nsdl.co.in/web/Reports/Archive.aspx"
+dii_url = "https://www.fpi.nsdl.co.in/web/Users/DIIGenerateReport.aspx?Rep=L"
+
+[sources.fbil]
+# FBIL historical downloads require visitor registration + reCAPTCHA. Not automated.
+manual_only = true
+site = "https://www.fbil.org.in/"
+
+[history]
+cd_bhavcopy_start = "2025-11-01"
+
+[validation]
+yield_min_pct = -1.0
+yield_max_pct = 20.0
+usdinr_min = 40.0
+usdinr_max = 200.0
+iv_min = 0.01
+iv_max = 3.0
+robust_z_outlier = 6.0        # |robust z| of daily change above this is flagged, never dropped
+stale_days_warning = 3        # trading days since last observation before a series is flagged stale
