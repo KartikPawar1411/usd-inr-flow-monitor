@@ -251,7 +251,7 @@ with tabs[1]:
                     y=m["total"],
                     name="total",
                     mode="lines+markers",
-                    line={"color": "#9AA5B1"},
+                    line={"color": "#5E6878"},
                 )
             )
         charts.base_layout(

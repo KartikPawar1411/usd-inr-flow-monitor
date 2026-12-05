@@ -1,0 +1,50 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T12:38:46Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "USD/INR Flow Monitor - 27 November 2026",
+ "order": [
+  "cover",
+  "summary",
+  "forwards",
+  "cip",
+  "fpi",
+  "regimes",
+  "method"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Spot",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Forwards and CIP",
+   "start": "forwards"
+  },
+  "s3": {
+   "description": "Flows",
+   "start": "fpi"
+  },
+  "s4": {
+   "description": "Regimes and method",
+   "start": "regimes"
+  }
+ },
+ "faces": {
+  "plex": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}
