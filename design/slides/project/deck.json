@@ -2,7 +2,7 @@
  "v": 5,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-05T12:38:46Z"
+  "at": "2026-12-05T16:18:03Z"
  },
  "lists": "css",
  "format": {
@@ -14,6 +14,7 @@
  "title": "USD/INR Flow Monitor - 27 November 2026",
  "order": [
   "cover",
+  "contents",
   "summary",
   "forwards",
   "cip",
@@ -41,9 +42,9 @@
   }
  },
  "faces": {
-  "plex": {
-   "family": "IBM Plex Sans",
-   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  "arimo": {
+   "family": "Arimo",
+   "href": "https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap"
   }
  },
  "designSystems": []

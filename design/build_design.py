@@ -88,7 +88,7 @@ slides = [
      "points": ["The USD rate at which parity would hold exactly, given each INR rate; tenor mismatches are shown.",
                 "A measured deviation, typically attributed to onshore demand for forward cover; not a free trade."]},
     {"type": "bars", "id": "fpi", "eyebrow": "NSDL FPI equity net investment, 2026", "title": f"FPIs sold Indian equity in {sum(float(r['equity']) < 0 for r in fpi)} of {len(fpi)} months",
-     "rows": fpi_bars, "note": f"₹ crore; light bars = net selling, darker bars = net buying. In the {eq_days} November reporting dates equity inflows were +US${eq_total} mn and debt +US${debt} mn."},
+     "rows": fpi_bars, "kind": "tight", "note": f"₹ crore; light bars = net selling, darker bars = net buying. In the {eq_days} November reporting dates equity inflows were +US${eq_total} mn and debt +US${debt} mn."},
     {"type": "table", "id": "regimes", "eyebrow": "Macro regimes · expanding-window thresholds", "title": "Rupee regimes by trend, volatility and carry",
      "header": ["Regime", "Sessions", "Avg RV21 %", "Avg premium % p.a.", "Next-5d USD/INR % (ex post)"], "widths": [34, 12, 16, 18, 20], "rows": reg_rows,
      "points": [f"Contemporaneous correlation of daily FPI equity flow with the USD/INR log change: {corr} over {corr_n} sessions; the HAC regression needs 30.",
@@ -106,7 +106,7 @@ K.deck(ROOT / "design" / "slides", "USD/INR Flow Monitor - 27 November 2026", sl
 kp = [("USD/INR", f"{float(last['nse_underlying']):.4f}", "NSE underlying"), ("YTD", ytd, f"from {ytd_base}"),
       ("RV 21d", f"{float(last['rv21_pct']):.2f}%", "annualised"), ("32d premium", f"{float(f32['premium_pct_pa']):.2f}%", "p.a., traded future"),
       ("FPI equity, Nov", f"+US${eq_total} mn", f"{eq_days} reporting dates")]
-onepager = {"page_title": "USD/INR monitor one-pager", "h": 1220, "board": "Market one-pager", "eyebrow": "Market monitor · NSE, CCIL, NSDL",
+onepager = {"page_title": "USD/INR monitor one-pager", "h": 800, "board": "Market one-pager", "eyebrow": "Market monitor · NSE, CCIL, NSDL",
             "title": f"USD/INR {float(last['nse_underlying']):.4f}: rupee {ytd.lstrip('+')} weaker this year",
             "subline": f"Data to {asof} · official sources · measured, not forecast",
             "rec_title": "Reading the data", "rec_lines": [("Flows:", "associations, not causal claims"), ("Forwards:", "traded futures, not interbank quotes")],
@@ -121,7 +121,7 @@ onepager = {"page_title": "USD/INR monitor one-pager", "h": 1220, "board": "Mark
             "foot": FOOT}
 months = sorted({r["observation_date"][:7] for r in spot})
 me = [next(r for r in reversed(spot) if r["observation_date"][:7] == m and r["rv21_pct"]) for m in months if any(r["observation_date"][:7] == m and r["rv21_pct"] for r in spot)]
-dash = {"page_title": "USD/INR monitor dashboard concept", "h": 1400, "board": "Monitor dashboard concept", "brand": "USD/INR Flow Monitor", "tag": "Official data",
+dash = {"page_title": "USD/INR monitor dashboard concept", "h": 1190, "board": "Monitor dashboard concept", "brand": "USD/INR Flow Monitor", "tag": "Official data",
         "toggles": ["Spot", "Forwards", "Flows"], "toggle_label": "View",
         "nav": ["Overview", "Spot sources", "Forward curve", "CIP", "FPI daily", "FPI monthly", "DII", "Regimes", "Data health"],
         "side_note": ("Coverage", f"{len(spot)} sessions", f"NSE underlying {spot[0]['observation_date']} to {asof}"),
