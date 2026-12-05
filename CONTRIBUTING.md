@@ -1,6 +1,6 @@
-# CLAUDE.md — usd-inr-flow-monitor
+# Contributing to usd-inr-flow-monitor
 
-Permanent rules for anyone (human or agent) changing this repository.
+Permanent rules for anyone changing this repository.
 
 ## What this is
 USD/INR spot, futures-implied forward premia, covered-interest-parity checks and NSDL FPI flows, without look-ahead bias or causal over-claiming. Single Python package `src/usdinr_flows`; dashboard `app.py`; CLI in `scripts/`.
