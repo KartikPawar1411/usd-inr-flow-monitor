@@ -177,7 +177,7 @@ Measured results; associations are not causal claims.*
 * CIP check: the USD rate at which covered interest parity would hold exactly, given each
   INR rate in the store (tenor mismatches shown). USD money-market rates are not in this
   dataset; if prevailing USD rates are above these values, the forward premium is wider than
-  CIP implies — typically attributed to onshore demand for forward dollar cover and limited
+  CIP implies, consistent with onshore demand for forward dollar cover and limited
   onshore arbitrage. It is a measured deviation, not a free trade.
 {cip_line}
 

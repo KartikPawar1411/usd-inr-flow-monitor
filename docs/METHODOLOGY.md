@@ -12,7 +12,7 @@
 | FPI flows | Net investment by category and route, INR crore and US$ mn | NSDL daily / monthly reports |
 | Flow–FX association | OLS of daily FX change on equity flow with Newey-West errors; cross-correlations | Derived |
 
-**Why it matters.** FPI flows are a visible part of the INR balance of payments. Desks watch
+FPI flows are a visible part of the INR balance of payments. Desks watch
 them alongside the forward premium, which reflects the INR-USD rate differential and
 onshore dollar demand for hedging, and alongside RBI's management of the rupee.
 

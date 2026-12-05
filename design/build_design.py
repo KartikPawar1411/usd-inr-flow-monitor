@@ -86,7 +86,7 @@ slides = [
     {"type": "table", "id": "cip", "eyebrow": "Covered interest parity check", "title": "CIP-implied USD rates sit well below any USD money-market rate",
      "header": ["INR rate (CCIL)", "Rate", "Tenor", "Future used", "CIP-implied USD rate"], "widths": [28, 12, 14, 22, 24], "rows": cip_rows,
      "points": ["The USD rate at which parity would hold exactly, given each INR rate; tenor mismatches are shown.",
-                "A measured deviation, typically attributed to onshore demand for forward cover; not a free trade."]},
+                "A measured deviation, consistent with onshore demand for forward cover; not a free trade."]},
     {"type": "bars", "id": "fpi", "eyebrow": "NSDL FPI equity net investment, 2026", "title": f"FPIs sold Indian equity in {sum(float(r['equity']) < 0 for r in fpi)} of {len(fpi)} months",
      "rows": fpi_bars, "kind": "tight", "note": f"₹ crore; light bars = net selling, darker bars = net buying. In the {eq_days} November reporting dates equity inflows were +US${eq_total} mn and debt +US${debt} mn."},
     {"type": "table", "id": "regimes", "eyebrow": "Macro regimes · expanding-window thresholds", "title": "Rupee regimes by trend, volatility and carry",
