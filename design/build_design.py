@@ -63,7 +63,8 @@ fwd_rows = [[r["expiry_date"], f"{float(r['days']):.0f}", f"{float(r['settlement
              f"{float(r['premium_paise']):.1f}", f"{int(float(r['volume_contracts'])):,}"] for r in fwd]
 fpi_bars = [(mlab(r["observation_date"]), float(r["equity"]), f"{'+' if float(r['equity']) >= 0 else '−'}₹{abs(float(r['equity'])):,.0f} cr",
              "blue" if float(r["equity"]) >= 0 else "amber") for r in fpi]
-cip_rows = [[s.replace("CCIL.", ""), r, f"{t} days", f"{d}-day, {p}%", u] for s, r, t, d, p, u in cip]
+cip_rows = [[s.replace("CCIL.", ""), r, f"{t} day{'s' if int(t) != 1 else ''}", f"{d}-day, {p}%", u]
+            for s, r, t, d, p, u in sorted(cip, key=lambda c: int(c[2]))]  # shortest tenor first
 reg_rows = [[r[0], r[1], r[2], r[3], r[4]] for r in regimes]
 f32 = fwd[0]
 
