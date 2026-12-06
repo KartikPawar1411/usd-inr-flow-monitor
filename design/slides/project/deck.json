@@ -2,7 +2,7 @@
  "v": 5,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-06T09:19:56Z"
+  "at": "2026-12-06T13:12:22Z"
  },
  "lists": "css",
  "format": {
@@ -20,8 +20,7 @@
   "cip",
   "fpi",
   "regimes",
-  "method",
-  "notice"
+  "method"
  ],
  "cover": "cover",
  "sections": {
